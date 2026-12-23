@@ -744,8 +744,7 @@ app-root .qty-selector button:disabled {
   app-root .animate-fade-up,
   app-root .float-animation,
   app-root .light-aura,
-  app-root .shadow-base,
-  app-root #calculator-panel {
+  app-root .shadow-base {
     animation: none !important;
   }
 
@@ -796,13 +795,14 @@ app-root .insta-product-card::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 3;
   pointer-events: none;
   opacity: var(--glow-opacity);
   background: radial-gradient(
-    360px circle at var(--mx) var(--my),
-    rgba(245, 158, 11, 0.16),
-    rgba(251, 191, 36, 0.06) 45%,
-    transparent 70%
+    320px circle at var(--mx) var(--my),
+    rgba(251, 191, 36, 0.36),
+    rgba(245, 158, 11, 0.16) 42%,
+    transparent 68%
   );
   transition: opacity 220ms ease;
 }
@@ -972,28 +972,49 @@ app-root .pairing-dismiss {
 @keyframes calcReveal {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-14px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 app-root #calculator-panel {
-  animation: calcReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: calcReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+app-root #calculator-panel .calc-header {
+  animation: calcReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 app-root #calculator-panel .input-box {
-  animation: calcReveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: calcReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+app-root #calculator-panel .input-box:nth-child(1) {
+  animation-delay: 80ms;
 }
 
 app-root #calculator-panel .input-box:nth-child(2) {
-  animation-delay: 50ms;
+  animation-delay: 160ms;
 }
 
 app-root #calculator-panel .input-box:nth-child(3) {
-  animation-delay: 100ms;
+  animation-delay: 240ms;
+}
+
+app-root #calculator-panel .recommendation-banner {
+  animation: calcReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  app-root #calculator-panel,
+  app-root #calculator-panel .calc-header,
+  app-root #calculator-panel .input-box,
+  app-root #calculator-panel .recommendation-banner {
+    animation: none !important;
+  }
 }
 
 /* VISTA PREVIA DEL TICKET ARTESANAL */
@@ -1168,5 +1189,65 @@ app-root .insta-wrapper[data-theme="night"] .ticket-preview {
 
 app-root .insta-wrapper[data-theme="night"] .box-tray-empty p,
 app-root .insta-wrapper[data-theme="night"] .ticket-empty {
+  color: #fde68a;
+}
+
+app-root .insta-wrapper[data-theme="night"] .pricing-note,
+app-root .insta-wrapper[data-theme="night"] .mini-price {
+  color: #fde68a;
+}
+
+app-root .insta-wrapper[data-theme="night"] .mini-price small,
+app-root .insta-wrapper[data-theme="night"] .payment-label,
+app-root .insta-wrapper[data-theme="night"] .tax-note,
+app-root .insta-wrapper[data-theme="night"] .calculator-toggle small {
+  color: #f5d0a9;
+}
+
+app-root .insta-wrapper[data-theme="night"] .variant-row,
+app-root .insta-wrapper[data-theme="night"] .mini-quantity-row,
+app-root .insta-wrapper[data-theme="night"] .payment-option,
+app-root .insta-wrapper[data-theme="night"] .recommendation-banner {
+  background: #1f0b06;
+  border-color: rgba(251, 191, 36, 0.28);
+  color: #fef3c7;
+}
+
+app-root .insta-wrapper[data-theme="night"] .calculator-toggle {
+  background: linear-gradient(145deg, #2d130b 0%, #3b180e 100%);
+  border-color: rgba(251, 191, 36, 0.32);
+  color: #fef3c7;
+}
+
+app-root .insta-wrapper[data-theme="night"] .calculator-toggle strong,
+app-root .insta-wrapper[data-theme="night"] .input-box label {
+  color: #fde68a;
+}
+
+app-root .insta-wrapper[data-theme="night"] .input-box input {
+  background: #1f0b06;
+  color: #fef3c7;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+app-root .insta-wrapper[data-theme="night"] .delivery-toggle button {
+  background: #1f0b06;
+  color: #f5d0a9;
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+app-root .insta-wrapper[data-theme="night"] .delivery-toggle button.active {
+  background: #fbbf24;
+  color: #240e08;
+  border-color: #fbbf24;
+}
+
+app-root .insta-wrapper[data-theme="night"] .pairing-toast {
+  background: #2d130b;
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
+
+app-root .insta-wrapper[data-theme="night"] .pairing-dismiss {
   color: #fde68a;
 }

@@ -917,6 +917,34 @@ import { AnimatedCurrencyComponent } from './components/animated-currency.compon
       margin-left: 8px;
     }
 
+    .insta-wrapper[data-theme="night"] .script-tagline {
+      color: #fde68a;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .insta-wrapper[data-theme="night"] .insta-product-card {
+      background: #2b120b;
+      border-color: rgba(251, 191, 36, 0.35);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .insta-wrapper[data-theme="night"] .card-bottom {
+      background: #2b120b;
+    }
+
+    .insta-wrapper[data-theme="night"] .product-title {
+      color: #fde68a;
+    }
+
+    .insta-wrapper[data-theme="night"] .product-desc {
+      color: #f5d0a9;
+    }
+
+    .insta-wrapper[data-theme="night"] .unit-pill {
+      background: #fbbf24;
+      color: #240e08;
+    }
+
   `]
 })
 export class AppComponent {

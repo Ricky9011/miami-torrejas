@@ -56,4 +56,22 @@ describe('OrderService', () => {
     expect(message).toContain('Total con tarjeta o Zelle (incluye impuestos): $21.40');
     expect(message).toContain('Envío: aparte, a convenir por WhatsApp.');
   });
+
+  it('builds live box pieces and suggests a mini tray at 20+ regular torrejas', () => {
+    expect(orderService.boxPieces()).toHaveLength(2);
+    expect(orderService.showMiniTrayTip()).toBe(false);
+
+    orderService.updateQuantity('regulares', 1);
+    orderService.updateQuantity('regulares', 1);
+
+    expect(orderService.totalRegularCount()).toBe(20);
+    expect(orderService.boxPieces()).toHaveLength(4);
+    expect(orderService.showMiniTrayTip()).toBe(true);
+
+    orderService.switchToMiniTray();
+    expect(orderService.quantity('regulares')).toBe(0);
+    expect(orderService.quantity('mini')).toBe(1);
+    expect(orderService.showMiniTrayTip()).toBe(false);
+    expect(orderService.boxPieces()).toHaveLength(1);
+  });
 });

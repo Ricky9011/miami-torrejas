@@ -55,4 +55,24 @@ describe('AppComponent', () => {
     expect(cateringLink?.target).toBe('_blank');
     expect(cateringLink?.rel).toContain('noopener');
   });
+
+  it('renders the live box visualizer, receipt preview, and ambience toggle', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('.box-visualizer')).toBeTruthy();
+    expect(host.querySelectorAll('.box-piece')).toHaveLength(2);
+
+    const ticketStamp = host.querySelector('.ticket-stamp');
+    expect(ticketStamp?.textContent).toContain('Recogida en 8395 SW 4th St');
+
+    const toggle = host.querySelector<HTMLButtonElement>('.ambience-toggle');
+    expect(toggle).toBeTruthy();
+    const initialTheme = host.querySelector('main')?.getAttribute('data-theme');
+    toggle!.click();
+    fixture.detectChanges();
+    const updatedTheme = host.querySelector('main')?.getAttribute('data-theme');
+    expect(updatedTheme).not.toBe(initialTheme);
+  });
 });

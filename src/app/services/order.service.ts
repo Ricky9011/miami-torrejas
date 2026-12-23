@@ -17,6 +17,14 @@ export interface RegularVariant {
   name: string;
 }
 
+export interface BoxPiece {
+  id: string;
+  variantId: 'regulares' | 'anis' | 'canela' | 'mini';
+  label: string;
+  icon: string;
+  countLabel: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -57,6 +65,75 @@ export class OrderService {
   eventTime = signal<string>('');
   deliveryMethod = signal<'pickup' | 'delivery'>('pickup');
   cart = signal<Map<string, number>>(new Map([['regulares', 10]]));
+  tipDismissed = signal<boolean>(false);
+
+  totalRegularCount = computed(() =>
+    this.regularVariants.reduce((sum, variant) => sum + this.quantity(variant.id), 0)
+  );
+
+  totalPiecesCount = computed(() => this.totalRegularCount() + this.quantity('mini') * 24);
+
+  showMiniTrayTip = computed(
+    () => !this.tipDismissed() && this.totalRegularCount() >= 20 && this.quantity('mini') === 0
+  );
+
+  boxPieces = computed<BoxPiece[]>(() => {
+    const pieces: BoxPiece[] = [];
+    const variantMeta: Record<'regulares' | 'anis' | 'canela', { label: string; icon: string }> = {
+      regulares: { label: 'Clásica', icon: '🍯' },
+      anis: { label: 'Anís', icon: '⭐' },
+      canela: { label: 'Canela', icon: '🌿' }
+    };
+
+    for (const variant of this.regularVariants) {
+      const qty = this.quantity(variant.id);
+      const chunks = Math.floor(qty / 5);
+      const meta = variantMeta[variant.id];
+      for (let i = 0; i < chunks; i++) {
+        pieces.push({
+          id: `${variant.id}-${i}`,
+          variantId: variant.id,
+          label: meta.label,
+          icon: meta.icon,
+          countLabel: '×5'
+        });
+      }
+    }
+
+    const miniTrays = this.quantity('mini');
+    for (let i = 0; i < miniTrays; i++) {
+      pieces.push({
+        id: `mini-${i}`,
+        variantId: 'mini',
+        label: 'Mini',
+        icon: '🧁',
+        countLabel: '×24'
+      });
+    }
+
+    return pieces;
+  });
+
+  ticketLines = computed(() => {
+    const lines: { label: string; amount: string }[] = [];
+    for (const variant of this.regularVariants) {
+      const qty = this.quantity(variant.id);
+      if (qty > 0) {
+        lines.push({
+          label: `${qty} torrejas ${variant.name.toLowerCase()}`,
+          amount: this.formatCurrency(this.lineTotal(variant.id))
+        });
+      }
+    }
+    const miniQty = this.quantity('mini');
+    if (miniQty > 0) {
+      lines.push({
+        label: `${miniQty} bandeja(s) Mini (24 uds)`,
+        amount: this.formatCurrency(this.lineTotal('mini'))
+      });
+    }
+    return lines;
+  });
 
   recommendedTrays = computed(() => {
     const guests = this.guestsCount();
@@ -136,6 +213,20 @@ export class OrderService {
 
   setDeliveryMethod(method: 'pickup' | 'delivery'): void {
     this.deliveryMethod.set(method);
+  }
+
+  dismissMiniTrayTip(): void {
+    this.tipDismissed.set(true);
+  }
+
+  switchToMiniTray(): void {
+    const currentCart = new Map(this.cart());
+    for (const variant of this.regularVariants) {
+      currentCart.delete(variant.id);
+    }
+    currentCart.set('mini', Math.max(1, currentCart.get('mini') ?? 0));
+    this.cart.set(currentCart);
+    this.tipDismissed.set(true);
   }
 
   formatCurrency(amount: number): string {

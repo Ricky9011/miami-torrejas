@@ -2,21 +2,31 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OrderService } from './services/order.service';
+import { ThemeService } from './services/theme.service';
 import { FloatingBgComponent } from './components/floating-bg.component';
+import { BoxVisualizerComponent } from './components/box-visualizer.component';
+import { AnimatedCurrencyComponent } from './components/animated-currency.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, FloatingBgComponent],
+  imports: [CommonModule, FormsModule, FloatingBgComponent, BoxVisualizerComponent, AnimatedCurrencyComponent],
   template: `
     <!-- Fondo Animado -->
     <app-floating-bg />
 
-    <main class="insta-wrapper">
+    <main class="insta-wrapper" [attr.data-theme]="themeService.theme()">
 
       <!-- BARRA SUPERIOR -->
       <div class="top-badge animate-fade-down">
         <span>✨ CALIDAD PREMIUM ARTESANAL · EL SABOR DE LA ABUELA ✨</span>
+        <button type="button"
+                class="ambience-toggle"
+                [attr.aria-pressed]="themeService.theme() === 'night'"
+                [attr.aria-label]="themeService.theme() === 'night' ? 'Cambiar a modo mañana cafecito' : 'Cambiar a modo antojo nocturno'"
+                (click)="themeService.toggle()">
+          {{ themeService.theme() === 'night' ? '☀️ Modo Cafecito' : '🌙 Antojo Nocturno' }}
+        </button>
       </div>
 
       <!-- HERO SPLIT GIGANTE (IZQUIERDA COMIDA / DERECHA MARCA) -->
@@ -79,7 +89,10 @@ import { FloatingBgComponent } from './components/floating-bg.component';
         </div>
 
         <section class="products-grid">
-          <div *ngFor="let product of orderService.products()" class="insta-product-card">
+          <div *ngFor="let product of orderService.products()"
+               class="insta-product-card"
+               (pointermove)="onCardPointerMove($event)"
+               (pointerleave)="onCardPointerLeave($event)">
             <div class="img-container">
               <img [src]="product.image" [alt]="product.name">
               <span class="unit-pill">{{ product.unitLabel }}</span>
@@ -138,6 +151,8 @@ import { FloatingBgComponent } from './components/floating-bg.component';
             </div>
           </div>
         </section>
+
+        <app-box-visualizer />
 
         <section class="services-strip" aria-label="Opciones de servicio">
           <div class="service-item">
@@ -255,11 +270,15 @@ import { FloatingBgComponent } from './components/floating-bg.component';
             <div class="payment-options">
               <div class="payment-option">
                 <span class="payment-label">Efectivo</span>
-                <strong class="payment-amount">{{ orderService.formatCurrency(orderService.subtotal()) }}</strong>
+                <strong class="payment-amount">
+                  <app-animated-currency [value]="orderService.subtotal()" />
+                </strong>
               </div>
               <div class="payment-option">
                 <span class="payment-label">Tarjeta o Zelle</span>
-                <strong class="payment-amount">{{ orderService.formatCurrency(orderService.cardZelleTotal()) }}</strong>
+                <strong class="payment-amount">
+                  <app-animated-currency [value]="orderService.cardZelleTotal()" />
+                </strong>
                 <small class="tax-note">Impuestos incluidos</small>
               </div>
             </div>
@@ -269,6 +288,31 @@ import { FloatingBgComponent } from './components/floating-bg.component';
               </span>
               <span class="payment-note">El pago se coordina por WhatsApp; no se cobra en este sitio.</span>
             </div>
+          </div>
+
+          <div class="ticket-preview" aria-label="Vista previa de tu ticket para WhatsApp">
+            <div class="ticket-header">
+              <span class="ticket-title">🧾 Tu ticket listo</span>
+              <span class="ticket-stamp" [attr.data-method]="orderService.deliveryMethod()">
+                {{ orderService.deliveryMethod() === 'delivery' ? '🚚 Envío a coordinar' : '📍 Recogida en 8395 SW 4th St · Gratis' }}
+              </span>
+            </div>
+            @if (orderService.ticketLines().length > 0) {
+              <ul class="ticket-lines">
+                @for (line of orderService.ticketLines(); track line.label) {
+                  <li>
+                    <span>{{ line.label }}</span>
+                    <strong>{{ line.amount }}</strong>
+                  </li>
+                }
+              </ul>
+              <div class="ticket-footer">
+                <span>Efectivo: <strong>{{ orderService.formatCurrency(orderService.subtotal()) }}</strong></span>
+                <span>Zelle / Tarjeta: <strong>{{ orderService.formatCurrency(orderService.cardZelleTotal()) }}</strong></span>
+              </div>
+            } @else {
+              <p class="ticket-empty">Agrega al menos un producto para generar tu ticket.</p>
+            }
           </div>
 
           <button type="button"
@@ -877,7 +921,31 @@ import { FloatingBgComponent } from './components/floating-bg.component';
 })
 export class AppComponent {
   orderService: OrderService = inject(OrderService);
+  readonly themeService = inject(ThemeService);
   readonly calculatorOpen = signal(false);
+
+  onCardPointerMove(event: PointerEvent): void {
+    const card = event.currentTarget as HTMLElement | null;
+    if (!card) {
+      return;
+    }
+    const rect = card.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) {
+      return;
+    }
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+    card.style.setProperty('--my', `${y.toFixed(1)}%`);
+    card.style.setProperty('--glow-opacity', '1');
+  }
+
+  onCardPointerLeave(event: PointerEvent): void {
+    const card = event.currentTarget as HTMLElement | null;
+    if (card) {
+      card.style.setProperty('--glow-opacity', '0');
+    }
+  }
 
   toggleCalculator(): void {
     this.calculatorOpen.update((open) => !open);

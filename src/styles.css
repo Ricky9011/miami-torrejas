@@ -75,16 +75,117 @@ app-root .float-animation { animation: floating 5s ease-in-out infinite; }
 app-root .light-aura { animation: pulseAura 6s ease-in-out infinite; }
 app-root .shadow-base { animation: shadowPulse 5s ease-in-out infinite; }
 
+app-root .press-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(59, 24, 14, 0.07);
+}
+
+app-root .press-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #78350f;
+}
+
+app-root .press-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+app-root .press-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(190, 24, 93, 0.18);
+  color: #3b180e;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+app-root .story-card {
+  padding: 22px 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 4px solid #3b180e;
+  background: linear-gradient(135deg, #fff 0%, #fff0f6 100%);
+  box-shadow: 0 12px 28px rgba(59, 24, 14, 0.12);
+  text-align: center;
+}
+
+app-root .story-eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fce7f3;
+  color: #be185d;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+app-root .story-card h3 {
+  margin: 0 0 8px;
+  color: #3b180e;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+app-root .story-card p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #5c2818;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
 app-root .site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 16px;
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+app-root .footer-business {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 12px 24px;
-  padding: 24px 16px;
-  color: #fff;
-  font-size: 0.9rem;
-  text-align: center;
+  gap: 8px 18px;
+  font-weight: 600;
+}
+
+app-root .footer-credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 0.82rem;
+  opacity: 0.92;
 }
 
 app-root .site-footer p { margin: 0; }
@@ -94,7 +195,7 @@ app-root .footer-contact {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 20px;
+  gap: 8px 16px;
 }
 
 app-root .whatsapp-btn {

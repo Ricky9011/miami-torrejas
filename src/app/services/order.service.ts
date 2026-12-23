@@ -151,7 +151,7 @@ export class OrderService {
       '',
       ...(this.eventDate() ? [`📅 Fecha del evento: ${this.eventDate()}`] : []),
       ...(this.eventTime() ? [`⏰ Hora: ${this.eventTime()}`] : []),
-      `📍 Entrega: ${this.deliveryMethod() === 'delivery' ? 'Delivery (costo a convenir)' : 'Pick-Up en Flagler'}`,
+      `📍 Entrega: ${this.deliveryMethod() === 'delivery' ? 'Delivery (costo a convenir)' : 'Pick-Up en 8395 SW 4th St, Miami, FL 33144 (9am - 10pm)'}`,
       '',
       '*DETALLE DEL PEDIDO:*',
       ...this.regularVariants

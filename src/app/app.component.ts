@@ -63,6 +63,16 @@ import { FloatingBgComponent } from './components/floating-bg.component';
       </header>
 
       <div class="content-container">
+        <section class="press-strip" aria-label="Medios donde hemos sido presentados">
+          <span class="press-label">Presentados en</span>
+          <ul class="press-logos">
+            <li class="press-badge">Univision</li>
+            <li class="press-badge">News Café</li>
+            <li class="press-badge">UniMás</li>
+            <li class="press-badge">Siéntese Quien Pueda</li>
+          </ul>
+        </section>
+
         <div id="productos" class="section-title">
           <h2>ELIGE TUS TORREJAS</h2>
           <p>Confirma cantidades y coordina el pago y el envío por WhatsApp</p>
@@ -142,7 +152,7 @@ import { FloatingBgComponent } from './components/floating-bg.component';
             <span class="service-icon" aria-hidden="true">📍</span>
             <span class="service-copy">
               <h4>Pick-up</h4>
-              <p>Recogida en Flagler</p>
+              <p>8395 SW 4th St, Miami, FL 33144 · Lun–Dom 9am – 10pm</p>
             </span>
           </div>
           <div class="divider" aria-hidden="true"></div>
@@ -157,6 +167,16 @@ import { FloatingBgComponent } from './components/floating-bg.component';
               <p>Consulta opciones y precios <span class="service-arrow" aria-hidden="true">→</span></p>
             </span>
           </a>
+        </section>
+
+        <section class="story-card" aria-label="Nuestra historia">
+          <span class="story-eyebrow">✨ Desde noviembre de 2021</span>
+          <h3>La receta familiar de la abuela</h3>
+          <p>
+            Nacimos en noviembre de 2021 en Miami compartiendo la receta tradicional de nuestra abuela:
+            torrejas doradas al punto justo, bañadas en almíbar artesanal con canela en rama, hechas
+            cada día con el cariño de casa.
+          </p>
         </section>
 
         <section id="cotizador" class="calculator-section">
@@ -221,7 +241,7 @@ import { FloatingBgComponent } from './components/floating-bg.component';
                     [class.active]="orderService.deliveryMethod() === 'pickup'"
                     [attr.aria-pressed]="orderService.deliveryMethod() === 'pickup'"
                     (click)="orderService.setDeliveryMethod('pickup')">
-              📍 Pick-Up en Flagler
+              📍 Pick-Up · 8395 SW 4th St
             </button>
             <button type="button"
                     [class.active]="orderService.deliveryMethod() === 'delivery'"
@@ -245,7 +265,7 @@ import { FloatingBgComponent } from './components/floating-bg.component';
             </div>
             <div class="checkout-notes">
               <span class="shipping-note">
-                {{ orderService.deliveryMethod() === 'delivery' ? 'Delivery: envío a convenir' : 'Pick-up en Flagler: sin costo de envío' }}
+                {{ orderService.deliveryMethod() === 'delivery' ? 'Delivery: envío a convenir' : 'Pick-up en 8395 SW 4th St, Miami (9am–10pm): sin costo de envío' }}
               </span>
               <span class="payment-note">El pago se coordina por WhatsApp; no se cobra en este sitio.</span>
             </div>
@@ -260,20 +280,29 @@ import { FloatingBgComponent } from './components/floating-bg.component';
         </section>
       </div>
       <footer class="site-footer">
-        <p>
-          Hecho por
-          <a href="https://expecto-codum.vercel.app/" target="_blank" rel="noopener noreferrer">
-            Expecto Codum
-          </a>
-        </p>
-        <nav class="footer-contact" aria-label="Contacto">
-          <a href="https://wa.me/59891355256" target="_blank" rel="noopener noreferrer">
-            WhatsApp: +598 9135 5256
-          </a>
-          <a href="https://t.me/+59891355256" target="_blank" rel="noopener noreferrer">
-            Telegram: +598 9135 5256
-          </a>
-        </nav>
+        <div class="footer-business" aria-label="Datos de Miami Torrejas">
+          <strong>Miami Torrejas</strong>
+          <span>📍 8395 SW 4th St, Miami, FL 33144</span>
+          <span>🕒 Lunes a Domingo: 9am - 10pm</span>
+          <a href="tel:+17862314086">📞 786-231-4086</a>
+        </div>
+        <div class="footer-credit">
+          <p>
+            Sitio desarrollado por
+            <a href="https://expecto-codum.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Expecto Codum
+            </a>
+          </p>
+          <nav class="footer-contact" aria-label="Contacto del estudio desarrollador Expecto Codum">
+            <span>Contacto del estudio:</span>
+            <a href="https://wa.me/59891355256" target="_blank" rel="noopener noreferrer">
+              WhatsApp: +598 9135 5256
+            </a>
+            <a href="https://t.me/+59891355256" target="_blank" rel="noopener noreferrer">
+              Telegram: +598 9135 5256
+            </a>
+          </nav>
+        </div>
       </footer>
     </main>
   `,

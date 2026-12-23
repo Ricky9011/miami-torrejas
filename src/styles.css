@@ -1094,6 +1094,14 @@ app-root .ticket-empty {
 
 /* MODO ANTOJO NOCTURNO */
 app-root .insta-wrapper[data-theme="night"] {
+  --tagline-color: #fde68a;
+  --card-bg: #2b120b;
+  --card-bottom-bg: #2b120b;
+  --card-border: rgba(251, 191, 36, 0.35);
+  --card-title-color: #fde68a;
+  --card-desc-color: #f5d0a9;
+  --pill-bg: #fbbf24;
+  --pill-color: #240e08;
   background: linear-gradient(
     180deg,
     #240e08 0%,
@@ -1102,6 +1110,10 @@ app-root .insta-wrapper[data-theme="night"] {
     #1f0a06 100%
   );
   color: #fef3c7;
+}
+
+app-root .insta-wrapper[data-theme="night"] .script-tagline {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 app-root .insta-wrapper[data-theme="night"] .top-badge {

@@ -499,7 +499,7 @@ import { AnimatedCurrencyComponent } from './components/animated-currency.compon
       font-family: 'Georgia', serif;
       font-style: italic;
       font-size: clamp(1.4rem, 3vw, 2.2rem);
-      color: var(--choco-dark);
+      color: var(--tagline-color, var(--choco-dark));
       margin-bottom: -10px;
       z-index: 2;
     }
@@ -732,13 +732,13 @@ import { AnimatedCurrencyComponent } from './components/animated-currency.compon
     }
 
     .insta-product-card {
-      background: #ffdbe8;
+      background: var(--card-bg, #ffdbe8);
       border-radius: 24px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       box-shadow: 0 15px 30px rgba(59, 24, 14, 0.15);
-      border: 4px solid #ffffff;
+      border: 4px solid var(--card-border, #ffffff);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
     }
 
@@ -769,8 +769,8 @@ import { AnimatedCurrencyComponent } from './components/animated-currency.compon
       position: absolute;
       top: 12px;
       right: 12px;
-      background: var(--choco-dark);
-      color: #fff;
+      background: var(--pill-bg, var(--choco-dark));
+      color: var(--pill-color, #fff);
       font-size: 0.75rem;
       font-weight: 800;
       padding: 6px 14px;
@@ -782,20 +782,20 @@ import { AnimatedCurrencyComponent } from './components/animated-currency.compon
       display: flex;
       flex-direction: column;
       flex-grow: 1;
-      background: #ffeaf2;
+      background: var(--card-bottom-bg, #ffeaf2);
     }
 
     .product-title {
       margin: 0 0 6px;
       font-size: 1.3rem;
       font-weight: 900;
-      color: var(--choco-dark);
+      color: var(--card-title-color, var(--choco-dark));
     }
 
     .product-desc {
       margin: 0 0 18px;
       font-size: 0.9rem;
-      color: var(--choco-light);
+      color: var(--card-desc-color, var(--choco-light));
       flex-grow: 1;
     }
 
@@ -888,61 +888,6 @@ import { AnimatedCurrencyComponent } from './components/animated-currency.compon
     .delivery-toggle button.active {
       background: var(--pink-dark);
       color: #fff;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid rgba(255,255,255,0.15);
-      border-bottom: 1px solid rgba(255,255,255,0.15);
-      padding: 16px 0;
-    }
-
-    .sub-details {
-      display: flex;
-      flex-direction: column;
-      font-size: 0.9rem;
-      color: #fbcfe8;
-    }
-
-    .grand-total {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .grand-total span {
-      color: #f472b6;
-      font-size: 1.7rem;
-      margin-left: 8px;
-    }
-
-    .insta-wrapper[data-theme="night"] .script-tagline {
-      color: #fde68a;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-    }
-
-    .insta-wrapper[data-theme="night"] .insta-product-card {
-      background: #2b120b;
-      border-color: rgba(251, 191, 36, 0.35);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
-    }
-
-    .insta-wrapper[data-theme="night"] .card-bottom {
-      background: #2b120b;
-    }
-
-    .insta-wrapper[data-theme="night"] .product-title {
-      color: #fde68a;
-    }
-
-    .insta-wrapper[data-theme="night"] .product-desc {
-      color: #f5d0a9;
-    }
-
-    .insta-wrapper[data-theme="night"] .unit-pill {
-      background: #fbbf24;
-      color: #240e08;
     }
 
   `]
